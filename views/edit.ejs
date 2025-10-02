@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="edit-page">
+    <!-- we are installing method override which help to patch or put the data-->
+    <h2>Edit your Post</h2>
+    <h3 class="id">Id: <%= post.id %></h3>
+    <h3 class="user">Username: @<%= post.username %></h3>
+    <form action="/posts/<%=post.id%>?_method=PATCH" method="post">
+        <textarea rows="10" cols="35" name="content"><%= post.content %></textarea><br>
+        <button>submit</button>
+    </form>
+</body>
+</html>

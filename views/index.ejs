@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>app posts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1 class="qura">Quara posts</h1>
+    <br>
+    <% for(post of posts){ %>
+        <div class="post">
+            <h2 class="user">@<%= post.username %></h2>
+            <br>
+            <h3 class="content"><%= post.content %></h3>
+            <br>
+            <a href="http://localhost:8080/posts/<%= post.id %>"class="pa">see in detail</a>
+            <a href="http://localhost:8080/posts/<%= post.id %>/edit"class="pa">Edit</a>
+            <br>
+            <form action="/posts/<%=post.id%>?_method=DELETE" method="post">
+                <button>delete Post</button>
+            </form>
+        </div>
+    <% } %>
+    <br>
+    <br>
+    <a href="http://localhost:8080/posts/new" class="new">Create New Post</a>
+</body>
+</html>
